@@ -68,6 +68,23 @@ Requiere acceso de red al servidor del Tec (`135.237.83.42:3306`).
 | 9 | Replicación de la consulta 8 con `Pandas` | Filtros booleanos + `merge` sin SQL |
 | 10 | Lectura de la colección `EMPLOYEE` en Firestore | `db.collection().stream()` → `DataFrame` con `id` como índice |
 
+## Resultados destacados
+
+| # | Hallazgo |
+|---|----------|
+| 1 | La película más larga del catálogo supera las **64 horas** (`Nihontouitsu Series: Film Series`, una serie agrupada como película) |
+| 2 | El **83.57 %** de las películas con flag definido están disponibles únicamente en EU |
+| 3 | El campo `locale` solo registra dos valores en `movie`: `en` y `NULL` |
+| 4 | La hipótesis "`locale = NULL` ⇒ idioma distinto del inglés" **no es válida**: hay registros con `locale` informado y títulos diferentes, y viceversa |
+| 5 | *The Boss Baby* es la película con mayor permanencia en el top 10 (**22 semanas**) |
+| 6 | *Grey's Anatomy* y *Naruto Shippuden* lideran con **20 temporadas** cada una |
+| 7 | La tabla `view_summary` registra periodos `SEMI_ANNUALLY` para 2S 2023 y 1S 2024 |
+| 8 | En 1S 2024, las temporadas iniciales de *Grey's Anatomy* (1–3) acumulan la mayor parte de las vistas — consumo *catch-up* sobre la temporada más reciente |
+
+## Reflexión
+
+Trabajar con `SQLAlchemy` + `Pandas` confirma que la lógica relacional puede vivir tanto en SQL como en el cliente Python; la decisión depende del volumen, la portabilidad del análisis y la capacidad del motor. Para datasets del orden de millones de filas, conviene dejar la agregación en SQL; para tamaños moderados o iteraciones rápidas durante exploración, `Pandas` da más expresividad. La autenticación a Firestore mediante un archivo JSON, frente a usuario/contraseña en MySQL, ejemplifica además que no todas las fuentes hablan el mismo idioma de conexión: el ecosistema de datos moderno obliga a moverse con soltura entre paradigmas relacional y NoSQL.
+
 ## Fuentes de datos
 
 - **Netflix Sample Database**, repositorio público de Luis Rocha — [lerocha/netflixdb](https://github.com/lerocha/netflixdb).
